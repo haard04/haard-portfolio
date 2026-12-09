@@ -19,7 +19,7 @@ export const experience: ExperienceItem[] = [
     id: 6,
     Company: "Spry Health",
     Location: "Bangalore, Karnataka, India",
-    Role: "Software Engineer",
+    Role: "Senior Software Engineer",
     Duration: "December 2026 - Current",
     start: "2026-12",
     end: "present",
