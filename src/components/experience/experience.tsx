@@ -27,7 +27,12 @@ type TimelineGroup = {
   stints: Stint[];
 };
 
+/* "present" marks an ongoing role, so it never needs a monthly date bump. */
 const monthIndex = (yyyyMm: string) => {
+  if (yyyyMm === 'present') {
+    const now = new Date();
+    return now.getFullYear() * 12 + now.getMonth();
+  }
   const [year, month] = yyyyMm.split('-').map(Number);
   return year * 12 + (month - 1);
 };
@@ -138,13 +143,15 @@ const StintBlock = ({ stint, showRail }: { stint: Stint; showRail: boolean }) =>
           <span className="whitespace-nowrap label-mono text-muted">{stint.duration}</span>
         </div>
 
-        <span className="mt-2 inline-flex items-center gap-2 label-mono text-muted transition-colors duration-200 hover:text-accent">
-          {stint.points.length} {stint.points.length === 1 ? 'highlight' : 'highlights'}
-          <FaChevronDown
-            aria-hidden
-            className="text-[0.6rem] transition-transform duration-200 group-open/details:rotate-180"
-          />
-        </span>
+        {stint.points.length > 0 && (
+          <span className="mt-2 inline-flex items-center gap-2 label-mono text-muted transition-colors duration-200 hover:text-accent">
+            {stint.points.length} {stint.points.length === 1 ? 'highlight' : 'highlights'}
+            <FaChevronDown
+              aria-hidden
+              className="text-[0.6rem] transition-transform duration-200 group-open/details:rotate-180"
+            />
+          </span>
+        )}
       </summary>
 
       {stint.points.map((point, i) => (

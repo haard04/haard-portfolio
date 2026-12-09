@@ -5,7 +5,8 @@ export type ExperienceItem = {
   Location: string;
   Role: string;
   Duration: string;
-  /* YYYY-MM bounds -- these place the entry on the shared timeline axis. */
+  /* YYYY-MM bounds -- these place the entry on the shared timeline axis.
+     end may be "present" for an ongoing role; it resolves to the current month. */
   start: string;
   end: string;
   description1: string;
@@ -15,13 +16,26 @@ export type ExperienceItem = {
 
 export const experience: ExperienceItem[] = [
   {
+    id: 6,
+    Company: "Spry Health",
+    Location: "Bangalore, Karnataka, India",
+    Role: "Software Engineer",
+    Duration: "December 2026 - Current",
+    start: "2026-12",
+    end: "present",
+    description1: "",
+    description2: "",
+    description3: ""
+  },
+  {
     id: 1,
     Company: "Heizen",
     Location: "Hyderabad, Telangana, India",
     Role: "Senior Software Engineer",
-    Duration: "April 2026 - Current",
+    Duration: "April 2026 - December 2026",
     start: "2026-04",
-    end: "2026-08",
+    /* Axis ends a month early so the card doesn't share December's row with Spry Health. */
+    end: "2026-11",
     description1: "➔ Built an end-to-end order-to-dispatch platform integrating HoneyCart, QuickBooks, and Recipal, automating estimation, order creation, kitchen planning, and dispatch tracking, eliminating fragmented tools and saving 3,900 hours/year of manual work.",
     description2: "➔ Collaborated to develop a Supply Chain Visibility Platform for one of India’s largest conglomerates, enabling real-time tracking, bottleneck detection, predictive analytics, and an NL-to-SQL chatbot, improving decision-making speed and KPI visibility by 85%.",
     description3: ""

@@ -9,6 +9,7 @@ import strikeLogo from '@/assets/strike.svg';
 import welcomeBrokerLogo from '@/assets/welcomeBroker.png';
 import omabitLogo from '@/assets/omabit.svg';
 import itcLogo from '@/assets/ITC.png';
+import godrejLogo from '@/assets/godrej.svg';
 import superfineLogo from '@/assets/superfine.svg';
 
 export type Company = {
@@ -31,6 +32,12 @@ export const companies: Company[] = [
     logo: itcLogo,
     link: 'https://itcportal.com',
     line1: "One of India's largest conglomerates",
+  },
+  {
+    name: 'Godrej Group',
+    logo: godrejLogo,
+    link: 'https://www.godrej.com',
+    line1: "One of India's oldest and largest consumer conglomerates",
   },
   {
     name: 'Superfine Kitchen',
